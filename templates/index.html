@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pemantauan Dispenser UNPAR</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div id="page-login" class="login-container">
+        <form id="login-form" class="login-box">
+            <img src="/static/assets/img/logo_unpar.png" alt="Logo UNPAR" class="login-logo">
+            <h2>Sistem Pemantauan Dispenser</h2>
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" required>
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required>
+            </div>
+            <div class="input-group">
+                <label for="role">Login sebagai</label>
+                <select id="role">
+                    <option value="petugas">Petugas Gedung (Operator)</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+    </div>
+
+    <div id="app-container" class="app-container" style="display: none;">
+        
+        <nav id="sidebar">
+            <div class="sidebar-header">
+                <h3>Smart Refill</h3>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link" data-page="page-dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                
+                <li class="admin-only"><a href="#" class="nav-link" data-page="page-admin-nodes"><i class="fas fa-sitemap"></i> Manajemen Dispenser</a></li>
+                <li class="admin-only"><a href="#" class="nav-link" data-page="page-admin-laporan"><i class="fas fa-chart-bar"></i> Laporan</a></li>
+                <!-- <li class="admin-only"><a href="#" class="nav-link" data-page="page-admin-akun"><i class="fas fa-users-cog"></i> Manajemen Akun</a></li> -->
+                
+                <li><a href="#" id="logout-button"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+
+        <main id="main-content">
+            
+            <section id="page-dashboard" class="page-section active">
+                <header class="page-header">
+                    <div>
+                        <h1>Dashboard Pemantauan</h1>
+                        <span id="user-display">Selamat datang!</span>
+                    </div>
+                    <!-- <button id="btn-tambah-dispenser" class="admin-only btn btn-primary" style="width: auto;">
+                        <i class="fas fa-plus"></i> Tambah Dispenser
+                    </button> -->
+                </header>
+                
+                <div id="notifikasi-container">
+                    <h2><i class="fas fa-bell"></i> Notifikasi Real-Time</h2>
+                </div>
+                
+                <div class="monitoring">
+                    <h2><i class="fas fa-weight-hanging"></i> Berat Galon Terkini</h2>
+                    <div class="filter-container">
+                        <input type="text" id="search-bar" placeholder="Cari ID, Gedung, Lantai, atau Lokasi...">
+                        <select id="filter-status">
+                            <option value="all">Semua Status</option>
+                            <option value="habis">Habis (< 1 Liter)</option>
+                            <option value="hampir-habis">Hampir Habis (< 3 Liter)</option>
+                            <option value="aman">Aman</option>
+                        </select>
+                    </div>
+                    
+                    <div id="card-container" class="card-container">
+                        </div>
+                </div>
+            </section>
+
+            <section id="page-admin-nodes" class="page-section">
+                <header class="page-header">
+                    <h1>Manajemen Dispenser</h1>
+                    <button id="btn-tambah-dispenser" class="admin-only btn btn-primary" style="width: auto;">
+                        <i class="fas fa-plus"></i> Tambah Dispenser
+                    </button>
+                </header>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID Node</th>
+                                <th>Lokasi & Gedung</th>
+                                <th>Volume Air (L)</th> <th>Status Alat</th>   <th style="width: 120px;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="nodes-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="page-admin-laporan" class="page-section">
+                <header class="page-header">
+                    <h1>Laporan & Analisis</h1>
+                    <div class="header-actions">
+                        <input type="date" id="filter-date-start" class="form-control">
+                        <span style="color:#666">-</span>
+                        <input type="date" id="filter-date-end" class="form-control">
+                        
+                        <button class="btn btn-primary" onclick="alert('Fitur Export Excel akan dibuat di Backend')">
+                            <i class="fas fa-file-export"></i> Unduh Excel
+                        </button>
+                    </div>
+                </header>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #e3f2fd; color: #003366;">
+                            <i class="fas fa-wine-bottle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>128 Galon</h3>
+                            <p>Total Penggantian (Bulan Ini)</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #fff3cd; color: #856404;">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Gedung 9</h3>
+                            <p>Konsumsi Tertinggi</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #d4edda; color: #155724;">
+                            <i class="fas fa-stopwatch"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>15 Menit</h3>
+                            <p>Rata-rata Waktu Ganti</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-container" style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-top: 20px;">
+                    <div class="chart-box" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                        <h4>Tren Konsumsi Air (Mingguan)</h4>
+                        <canvas id="chart-tren"></canvas>
+                    </div>
+                    <div class="chart-box" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                        <h4>Distribusi per Gedung</h4>
+                        <canvas id="chart-gedung"></canvas>
+                    </div>
+                </div>
+
+                <div class="table-container" style="margin-top: 20px;">
+                    <h3>Riwayat Aktivitas Terkini</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Waktu</th>
+                                <th>Dispenser</th>
+                                <th>Kejadian</th>
+                                <th>Status Akhir</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2023-10-27 10:30</td>
+                                <td>Gedung 9 - Lt. 1</td>
+                                <td>Terdeteksi Habis</td>
+                                <td><span class="status-badge merah">HABIS</span></td>
+                            </tr>
+                            <tr>
+                                <td>2023-10-27 10:45</td>
+                                <td>Gedung 9 - Lt. 1</td>
+                                <td>Penggantian Galon</td>
+                                <td><span class="status-badge hijau">PENUH</span></td>
+                            </tr>
+                            <tr>
+                                <td>2023-10-27 09:15</td>
+                                <td>PPAG - Lt. 3</td>
+                                <td>Terdeteksi Habis</td>
+                                <td><span class="status-badge merah">HABIS</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="page-admin-akun" class="page-section">
+                <header class="page-header">
+                    <h1>Manajemen Akun Petugas</h1>
+                    <button class="btn btn-primary"><i class="fas fa-user-plus"></i> Tambah Akun Baru</button>
+                </header>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama</th>
+                                <th>Username</th>
+                                <th>Role</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="akun-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div id="modal-form-dispenser" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 id="modal-title">Tambah Dispenser Baru</h2>
+                        <span class="close-modal">&times;</span>
+                    </div>
+                    <form id="form-dispenser">
+                        <input type="hidden" id="form-mode" value="add"> 
+
+                        <div class="input-group">
+                            <label>ID Dispenser</label>
+                            <input type="text" id="input-id" placeholder="Contoh: D-006" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Gedung</label>
+                            <input type="text" id="input-gedung" placeholder="Contoh: Gedung 9" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Lantai</label>
+                            <input type="text" id="input-lantai" placeholder="Contoh: B1" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Detail Lokasi (Patokan)</label>
+                            <input type="text" id="input-lokasi" placeholder="Cth: Depan Perpustakaan" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Status Perangkat</label>
+                            <select id="input-status" required>
+                                <option value="1" selected>Aktif</option>
+                                <option value="0">Tidak Aktif (Maintenance)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" id="btn-submit-form">Simpan Data</button>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
